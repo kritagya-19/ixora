@@ -1124,9 +1124,9 @@ export function PetalPourHero({ activeIndex, onLookChange }: PetalPourHeroProps 
       <style>{`
         @font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(https://cdn.21st.dev/assets/mirror/e9/e9201eddf1d41d0b62253295d869ce3cf65768f7102b797f02c7f8c876b4a9d5.woff2) format("woff2-variations"); }
         @font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url(https://cdn.21st.dev/assets/mirror/5e/5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31.woff2) format("woff2"); }
-        .petal-pour .pp-stage { height: clamp(600px, 100svh, 980px); touch-action: pan-y; }
+        .petal-pour .pp-stage { height: 100vh; height: 100svh; height: 100dvh; min-height: 560px; touch-action: pan-y; }
         .petal-pour .pp-word { font-size: min(19vw, 34svh); }
-        @media (max-width: 767px) { .petal-pour .pp-stage { height: min(118vw, 74svh); } .petal-pour .pp-word { font-size: 24vw; } }
+        @media (max-width: 767px) { .petal-pour .pp-stage { height: 100vh; height: 100dvh; min-height: 520px; } .petal-pour .pp-word { font-size: 20vw; } }
         /* The glow: a pale base plus three soft clouds that drift through the
            letters, so the word is stronger in one place and fainter in
            another and never quite still. */
