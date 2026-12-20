@@ -1,0 +1,6 @@
+{
+  "name": "Ixora — Petal Pour Hero",
+  "description": "An interactive WebGL beauty hero showcasing four summer colour looks poured across the portrait.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

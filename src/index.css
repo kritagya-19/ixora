@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(https://cdn.21st.dev/assets/mirror/e9/e9201eddf1d41d0b62253295d869ce3cf65768f7102b797f02c7f8c876b4a9d5.woff2)
+    format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://cdn.21st.dev/assets/mirror/5e/5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31.woff2)
+    format("woff2");
+}
+
+:root {
+  --ixora-paper: #f6f4f1;
+  --ixora-ink: #17140f;
+  --ixora-stone: #665f56;
+  --ixora-accent: #e8532c;
+  --ixora-swatch: #f0603d;
+  --ixora-tint: #f5eee9;
+}
+
+html,
+body {
+  background-color: var(--ixora-paper);
+  color: var(--ixora-ink);
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--ixora-accent);
+  color: #f6f4f1;
+}
