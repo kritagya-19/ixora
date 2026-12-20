@@ -4,9 +4,10 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
-import { LOOKS, PAPER, SERIF_FONT, STONE } from "@/components/ui/looks-data";
+import { EditorialFooter } from "@/components/ui/editorial-footer";
 import { HelixSpiral3D } from "@/components/ui/helix-spiral-3d";
 import { IrisCurtainReveal } from "@/components/ui/iris-curtain-reveal";
+import { LOOKS } from "@/components/ui/looks-data";
 import { MinimalParallaxGallery } from "@/components/ui/minimal-parallax-gallery";
 import { MonolithRing3D } from "@/components/ui/monolith-ring-3d";
 import { PetalPourHero } from "@/components/ui/petal-pour-hero";
@@ -56,36 +57,10 @@ export default function App() {
         onPourInHero={handlePourInHero}
       />
 
-      <footer
-        className="border-t border-[#17140f]/10 px-6 py-8 sm:px-10 md:px-14"
-        style={{ backgroundColor: PAPER }}
-      >
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4">
-          <span
-            className="text-[26px] leading-none tracking-[-0.02em] text-[#17140f]"
-            style={{ fontFamily: SERIF_FONT }}
-          >
-            Ixora
-          </span>
-
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            {LOOKS.map((look, i) => (
-              <button
-                key={look.key}
-                type="button"
-                onClick={() => handlePourInHero(i)}
-                className="min-h-[40px] whitespace-nowrap text-[13px] transition-colors hover:text-[#17140f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17140f]"
-                style={{
-                  color: i === activeIndex ? look.word : STONE,
-                  fontWeight: i === activeIndex ? 500 : 400,
-                }}
-              >
-                {look.name}
-              </button>
-            ))}
-          </div>
-        </div>
-      </footer>
+      <EditorialFooter
+        activeIndex={activeIndex}
+        onPourInHero={handlePourInHero}
+      />
     </main>
   );
 }
