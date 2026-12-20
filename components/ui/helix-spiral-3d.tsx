@@ -354,7 +354,7 @@ export function HelixSpiral3D({
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.0;
     renderer.setPixelRatio(
       isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2),
     );
@@ -395,20 +395,20 @@ export function HelixSpiral3D({
     pmremGenerator.dispose();
 
     // Three-point warm/cool studio lighting rig
-    const hemiLight = new THREE.HemisphereLight(0xfefcf8, 0xc7c0b7, 1.35);
+    const hemiLight = new THREE.HemisphereLight(0xfefcf8, 0xc7c0b7, 0.95);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff5e8, 1.85);
+    const keyLight = new THREE.DirectionalLight(0xfff5e8, 1.35);
     keyLight.position.set(5.5, 8.5, 9.5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xeef2f7, 0.9);
+    const rimLight = new THREE.DirectionalLight(0xeef2f7, 0.65);
     rimLight.position.set(-7, -3, -6);
     scene.add(rimLight);
 
     const accentPoint = new THREE.PointLight(
       new THREE.Color(LOOKS[activeIndexRef.current].swatch),
-      3.4,
+      1.2,
       14,
       1.6,
     );
@@ -465,8 +465,8 @@ export function HelixSpiral3D({
     });
     const brassSpineMat = new THREE.MeshStandardMaterial({
       color: 0xbda785,
-      metalness: 0.9,
-      roughness: 0.24,
+      metalness: 0.72,
+      roughness: 0.44,
     });
     const hitMat = new THREE.MeshBasicMaterial({
       transparent: true,
@@ -596,11 +596,11 @@ export function HelixSpiral3D({
       cardBody.position.z = HELIX_RADIUS;
       pivot.add(cardBody);
 
-      const frontMat = new THREE.MeshStandardMaterial({
+      // Matte true-color print surface (zero specular glare or studio reflection washout)
+      const frontMat = new THREE.MeshBasicMaterial({
         color: 0xffffff,
-        roughness: 0.36,
-        metalness: 0.04,
         side: THREE.FrontSide,
+        toneMapped: false,
       });
 
       // Soft tinted placeholder colour until image arrives
@@ -622,10 +622,10 @@ export function HelixSpiral3D({
 
       const trimMat = new THREE.MeshStandardMaterial({
         color: 0xc5b08f,
-        metalness: 0.92,
-        roughness: 0.22,
+        metalness: 0.72,
+        roughness: 0.44,
         emissive: new THREE.Color(look.swatch),
-        emissiveIntensity: 0.04,
+        emissiveIntensity: 0.03,
       });
       disposables.push(trimMat);
 
@@ -883,7 +883,7 @@ export function HelixSpiral3D({
         h.cardBody.position.z = HELIX_RADIUS + h.hoverOffset;
         h.trimMat.emissiveIntensity = THREE.MathUtils.damp(
           h.trimMat.emissiveIntensity,
-          isHovered ? 0.65 : focusGlow * 0.18,
+          isHovered ? 0.28 : focusGlow * 0.08,
           6,
           dt,
         );
@@ -1088,19 +1088,11 @@ export function HelixSpiral3D({
                       type="button"
                       role="tab"
                       aria-selected={isCurrent}
+                      aria-label={`Jump to ${look.name}`}
+                      title={look.name}
                       onClick={() => jumpToLook(i)}
-                      className="group flex min-h-[40px] flex-1 flex-col items-start justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17140f]"
+                      className="group flex min-h-[36px] flex-1 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17140f]"
                     >
-                      <span
-                        className="whitespace-nowrap text-[11px] tabular-nums transition-colors duration-300"
-                        style={{
-                          color: isCurrent ? look.word : STONE,
-                          fontWeight: isCurrent ? 600 : 400,
-                        }}
-                      >
-                        {look.number}{" "}
-                        <span className="hidden sm:inline">{look.name}</span>
-                      </span>
                       <span className="relative block h-[2px] w-full overflow-hidden bg-[#17140f]/18">
                         <span
                           className="absolute inset-0 block origin-left transition-transform duration-500"

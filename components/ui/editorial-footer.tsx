@@ -19,13 +19,6 @@ export type EditorialFooterProps = {
   onPourInHero: (index: number) => void;
 };
 
-const CHAPTERS: { number: string; label: string; targetId: string | null }[] = [
-  { number: "01", label: "Fluid Pour Hero", targetId: null },
-  { number: "02", label: "Horizontal Gallery", targetId: "lookbook-gallery" },
-  { number: "03", label: "3D Monolith Ring", targetId: "monolith-ring" },
-  { number: "04", label: "Pigment Shutter", targetId: "iris-reveal" },
-  { number: "05", label: "3D Helix Spiral", targetId: "helix-spiral" },
-];
 
 export function EditorialFooter({
   activeIndex,
@@ -54,21 +47,9 @@ export function EditorialFooter({
 
   const displayIdx = hoveredLook !== null ? hoveredLook : activeIndex;
   const displayLook = LOOKS[displayIdx];
-  const activeLook = LOOKS[activeIndex];
 
   const markFailed = (id: string) => {
     setFailedImages((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
-  };
-
-  const scrollToChapter = (targetId: string | null) => {
-    if (!targetId) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    const el = document.getElementById(targetId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
   };
 
   /* Scroll-linked editorial parallax for the framed print plate & monumental Ixora signature */
@@ -315,155 +296,7 @@ export function EditorialFooter({
           </div>
         </div>
 
-        {/* Band 2: Clean Three-Column Directory & Active Pigment Trio */}
-        <div className="grid grid-cols-1 gap-12 border-b border-[#17140f]/12 py-12 md:grid-cols-12 md:gap-10 md:py-16">
-          {/* Column 1: Chapter Index */}
-          <nav aria-label="Chapters" className="md:col-span-4">
-            <h3
-              className="mb-4 text-[12px] font-medium tracking-[0.05em]"
-              style={{ color: STONE }}
-            >
-              Chapters
-            </h3>
-            <ul className="flex flex-col">
-              {CHAPTERS.map((ch) => (
-                <li key={ch.number} className="border-b border-[#17140f]/10">
-                  <button
-                    type="button"
-                    onClick={() => scrollToChapter(ch.targetId)}
-                    className="group flex min-h-[44px] w-full items-center justify-between gap-3 py-2 text-left text-[14px] text-[#17140f] transition-opacity duration-200 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17140f]"
-                  >
-                    <span className="flex items-center gap-3 whitespace-nowrap">
-                      <span
-                        className="text-[11px] tabular-nums"
-                        style={{ color: STONE }}
-                      >
-                        {ch.number}
-                      </span>
-                      <span className="relative">
-                        {ch.label}
-                        <span
-                          aria-hidden="true"
-                          className="absolute bottom-[-2px] left-0 h-[1px] w-full origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
-                          style={{ backgroundColor: displayLook.word }}
-                        />
-                      </span>
-                    </span>
-                    <ArrowUpRight
-                      className="h-3.5 w-3.5 shrink-0 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                      style={{ color: displayLook.word }}
-                    />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Column 2: The Four Looks */}
-          <div className="md:col-span-4">
-            <h3
-              className="mb-4 text-[12px] font-medium tracking-[0.05em]"
-              style={{ color: STONE }}
-            >
-              The Four Looks
-            </h3>
-            <ul className="flex flex-col">
-              {LOOKS.map((look, i) => {
-                const isSelected = i === displayIdx;
-                return (
-                  <li key={look.key} className="border-b border-[#17140f]/10">
-                    <button
-                      type="button"
-                      onClick={() => onPourInHero(i)}
-                      onMouseEnter={() => setHoveredLook(i)}
-                      onMouseLeave={() => setHoveredLook(null)}
-                      className="group flex min-h-[48px] w-full items-center justify-between gap-4 py-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17140f]"
-                    >
-                      <span className="min-w-0">
-                        <span
-                          className="block truncate text-[15px] transition-colors duration-200"
-                          style={{
-                            color: isSelected ? look.word : INK,
-                            fontWeight: isSelected ? 600 : 400,
-                          }}
-                        >
-                          {look.name}
-                        </span>
-                        <span
-                          className="block truncate text-[11px]"
-                          style={{ color: STONE }}
-                        >
-                          {look.botanicalName}
-                        </span>
-                      </span>
-
-                      <span className="flex shrink-0 items-center gap-1.5">
-                        {look.palette.map((hex) => (
-                          <span
-                            key={hex}
-                            aria-hidden="true"
-                            className="h-3 w-3 rounded-full border border-[#17140f]/10 transition-transform duration-300 group-hover:scale-110"
-                            style={{ backgroundColor: hex }}
-                          />
-                        ))}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {/* Column 3: Active Look Pigment Notes + Pour CTA */}
-          <div className="flex flex-col justify-between gap-8 md:col-span-4">
-            <div>
-              <h3
-                className="mb-4 text-[12px] font-medium tracking-[0.05em]"
-                style={{ color: STONE }}
-              >
-                {displayLook.name} Pigment Trio
-              </h3>
-              <ul className="flex flex-col">
-                {displayLook.pigments.map((pigment) => (
-                  <li
-                    key={pigment.label}
-                    className="flex min-h-[46px] items-center justify-between gap-3 border-b border-[#17140f]/10 py-2"
-                  >
-                    <span className="flex min-w-0 items-center gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="h-4 w-4 shrink-0 rounded-full border border-[#17140f]/12"
-                        style={{ backgroundColor: pigment.hex }}
-                      />
-                      <span className="truncate text-[14px] text-[#17140f]">
-                        {pigment.label}
-                      </span>
-                    </span>
-                    <span
-                      className="shrink-0 whitespace-nowrap text-[12px]"
-                      style={{ color: STONE }}
-                    >
-                      {pigment.finish}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onPourInHero(activeIndex)}
-              className="group inline-flex min-h-[48px] w-full items-center justify-between gap-3 border border-[#17140f]/22 px-5 py-3 text-[13px] font-medium text-[#17140f] transition-all duration-300 hover:border-[#17140f] hover:bg-[#17140f] hover:text-[#f6f4f1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17140f] focus-visible:ring-offset-2 sm:w-auto"
-            >
-              <span className="whitespace-nowrap">
-                Pour {activeLook.name} in Hero
-              </span>
-              <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Band 3: Monumental Closing Ixora Signature */}
+        {/* Monumental Closing Ixora Signature */}
         <div className="relative pt-10 pb-8 md:pt-14 md:pb-10">
           <div
             ref={wordmarkRef}

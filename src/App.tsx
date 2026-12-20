@@ -46,12 +46,12 @@ export default function App() {
         onLookChange={setActiveIndex}
         onPourInHero={handlePourInHero}
       />
-      <IrisCurtainReveal
+      <HelixSpiral3D
         activeIndex={activeIndex}
         onLookChange={setActiveIndex}
         onPourInHero={handlePourInHero}
       />
-      <HelixSpiral3D
+      <IrisCurtainReveal
         activeIndex={activeIndex}
         onLookChange={setActiveIndex}
         onPourInHero={handlePourInHero}

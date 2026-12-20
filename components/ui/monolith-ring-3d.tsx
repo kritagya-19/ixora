@@ -204,7 +204,7 @@ export function MonolithRing3D({
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.0;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = false;
 
@@ -239,20 +239,20 @@ export function MonolithRing3D({
     pmremGenerator.dispose();
 
     // Warm/cool three-point studio rig
-    const hemiLight = new THREE.HemisphereLight(0xf6f4f1, 0xd8d1c7, 1.35);
+    const hemiLight = new THREE.HemisphereLight(0xf6f4f1, 0xd8d1c7, 0.95);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff4e6, 1.9);
+    const keyLight = new THREE.DirectionalLight(0xfff4e6, 1.25);
     keyLight.position.set(5, 8, 9);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xeef2f7, 0.85);
+    const rimLight = new THREE.DirectionalLight(0xeef2f7, 0.6);
     rimLight.position.set(-6, 3, -12);
     scene.add(rimLight);
 
     const accentLight = new THREE.PointLight(
       new THREE.Color(LOOKS[activeIndexRef.current].swatch),
-      2.2,
+      0.95,
       18,
       1.6,
     );
@@ -345,43 +345,36 @@ export function MonolithRing3D({
       const slab = new THREE.Mesh(slabGeo, stoneMat);
       group.add(slab);
 
-      // 2. Brushed champagne-brass perimeter trim catching studio reflections
+      // 2. Brushed champagne-brass perimeter trim (quiet satin finish, no glossy glare)
       const trimMat = new THREE.MeshPhysicalMaterial({
         color: 0xcab89d,
-        metalness: 0.92,
-        roughness: 0.24,
+        metalness: 0.78,
+        roughness: 0.42,
         emissive: new THREE.Color(look.word),
         emissiveIntensity: 0.02,
-        clearcoat: 0.4,
       });
       materials.push(trimMat);
       const trim = new THREE.Mesh(trimGeo, trimMat);
       group.add(trim);
 
-      // 3. Front high-res bloom portrait face
+      // 3. Front high-res bloom portrait face (matte true-color print, zero shine/glare)
       const portraitTex = loadTex(getLookPhoto(look.key, "bloom", 1200));
-      const frontMat = new THREE.MeshPhysicalMaterial({
+      const frontMat = new THREE.MeshBasicMaterial({
         map: portraitTex,
         color: 0xffffff,
-        roughness: 0.28,
-        metalness: 0.02,
-        clearcoat: 0.65,
-        clearcoatRoughness: 0.14,
+        toneMapped: false,
       });
       materials.push(frontMat);
       const frontPlate = new THREE.Mesh(photoGeo, frontMat);
       frontPlate.position.z = 0.155;
       group.add(frontPlate);
 
-      // 4. Reverse botanical macro pigment plate (rewarding fly-past angles)
+      // 4. Reverse botanical macro pigment plate (matte true-color print, zero shine/glare)
       const macroTex = loadTex(look.macroImage);
-      const backMat = new THREE.MeshPhysicalMaterial({
+      const backMat = new THREE.MeshBasicMaterial({
         map: macroTex,
         color: 0xffffff,
-        roughness: 0.34,
-        metalness: 0.02,
-        clearcoat: 0.45,
-        clearcoatRoughness: 0.2,
+        toneMapped: false,
       });
       materials.push(backMat);
       const backPlate = new THREE.Mesh(photoGeo, backMat);
